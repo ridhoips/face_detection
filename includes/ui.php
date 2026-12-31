@@ -79,17 +79,28 @@ function formatDistancePair($distance, $threshold): string
 }
 
 /**
- * Renders the shared top navigation bar matching the FTI Face Auth portal header.
+ * Renders the shared top navigation bar with clean role-appropriate links.
  */
 function renderTopbar(string $activeKey): void
 {
-    $navItems = [
-        'index' => ['num' => '1.', 'label' => 'Login Wajah', 'file' => 'index.php', 'href' => 'index.php'],
-        'dashboard' => ['num' => '2.', 'label' => 'Dashboard', 'file' => 'dashboard_fti.php', 'href' => 'dashboard_fti.php'],
-        'admin_login' => ['num' => '3.', 'label' => 'Portal Admin', 'file' => 'admin_login.php', 'href' => 'admin_login.php'],
-        'admin_enroll' => ['num' => '4.', 'label' => 'Admin Enroll', 'file' => 'admin_enroll.php', 'href' => 'admin_enroll.php'],
-        'admin_logs' => ['num' => '5.', 'label' => 'Riwayat Scan', 'file' => 'admin_logs.php', 'href' => 'admin_logs.php'],
-    ];
+    if (in_array($activeKey, ['admin_enroll', 'admin_logs'], true)) {
+        $navItems = [
+            'admin_enroll' => ['label' => 'Panel Admin', 'href' => 'admin_enroll.php'],
+            'admin_logs' => ['label' => 'Riwayat Scan', 'href' => 'admin_logs.php'],
+            'index' => ['label' => 'Login Wajah', 'href' => 'index.php'],
+            'logout' => ['label' => 'Logout', 'href' => 'admin_logout.php'],
+        ];
+    } elseif ($activeKey === 'dashboard') {
+        $navItems = [
+            'dashboard' => ['label' => 'Dashboard FTI', 'href' => 'dashboard_fti.php'],
+            'logout' => ['label' => 'Keluar', 'href' => 'logout_fti.php'],
+        ];
+    } else {
+        $navItems = [
+            'index' => ['label' => 'Login Wajah', 'href' => 'index.php'],
+            'admin_login' => ['label' => 'Login Admin', 'href' => 'admin_login.php'],
+        ];
+    }
     ?>
   <header class="topbar">
     <div class="container topbar-inner">
@@ -114,11 +125,10 @@ function renderTopbar(string $activeKey): void
         </div>
       </div>
 
-      <nav class="nav-panel" aria-label="Navigasi Sistem">
+      <nav class="nav-links" aria-label="Navigasi Portal">
         <?php foreach ($navItems as $key => $item): ?>
-          <a href="<?= e($item['href']) ?>" class="nav-tab<?= $activeKey === $key ? ' active' : '' ?>">
-            <span><?= e($item['num'] . ' ' . $item['label']) ?></span>
-            <code><?= e($item['file']) ?></code>
+          <a href="<?= e($item['href']) ?>" class="<?= $activeKey === $key ? 'active' : '' ?>">
+            <?= e($item['label']) ?>
           </a>
         <?php endforeach; ?>
       </nav>
