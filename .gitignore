@@ -1,0 +1,9 @@
+# Runtime uploaded student face photos (keep directory tracked via .gitkeep)
+uploads/fti_faces/*
+!uploads/fti_faces/.gitkeep
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
