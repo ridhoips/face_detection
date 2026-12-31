@@ -24,7 +24,7 @@ function studentInitials(string $nama): string
 }
 
 /**
- * Resolves a stored student photo path if it safely points to an existing file in uploads/fti_faces.
+ * Resolves a stored student photo path if it safely points to an existing file in uploads/fti_faces or uploads/dataset_9kelas.
  */
 function resolveSafeFotoPath(?string $fotoPath): ?string
 {
@@ -32,7 +32,9 @@ function resolveSafeFotoPath(?string $fotoPath): ?string
         return null;
     }
     $normalized = ltrim(str_replace('\\', '/', $fotoPath), '/');
-    if (strpos($normalized, 'uploads/fti_faces/') !== 0 || strpos($normalized, '..') !== false) {
+    $allowedPrefix = strpos($normalized, 'uploads/fti_faces/') === 0
+        || strpos($normalized, 'uploads/dataset_9kelas/') === 0;
+    if (!$allowedPrefix || strpos($normalized, '..') !== false) {
         return null;
     }
     $diskPath = dirname(__DIR__) . '/' . $normalized;
@@ -83,9 +85,10 @@ function formatDistancePair($distance, $threshold): string
  */
 function renderTopbar(string $activeKey): void
 {
-    if (in_array($activeKey, ['admin_enroll', 'admin_logs'], true)) {
+    if (in_array($activeKey, ['admin_enroll', 'admin_logs', 'admin_cnn'], true)) {
         $navItems = [
             'admin_enroll' => ['label' => 'Panel Admin', 'href' => 'admin_enroll.php'],
+            'admin_cnn' => ['label' => 'Akurasi CNN', 'href' => 'admin_cnn.php'],
             'admin_logs' => ['label' => 'Riwayat Scan', 'href' => 'admin_logs.php'],
             'index' => ['label' => 'Login Wajah', 'href' => 'index.php'],
             'logout' => ['label' => 'Logout', 'href' => 'admin_logout.php'],

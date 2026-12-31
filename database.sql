@@ -24,6 +24,15 @@ CREATE TABLE IF NOT EXISTS mahasiswa_fti (
     CONSTRAINT fk_mahasiswa_admin FOREIGN KEY (enrolled_by) REFERENCES admins(id) ON DELETE SET NULL
 );
 
+CREATE TABLE IF NOT EXISTS mahasiswa_face_samples (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nim VARCHAR(30) NOT NULL,
+    foto_path VARCHAR(255) NOT NULL,
+    face_descriptor LONGTEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_samples_nim (nim)
+);
+
 CREATE TABLE IF NOT EXISTS login_logs (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nim_terdeteksi VARCHAR(30) DEFAULT NULL,

@@ -15,6 +15,8 @@ const metaNim = document.getElementById('metaNim');
 const metaNama = document.getElementById('metaNama');
 const metaFakultas = document.getElementById('metaFakultas');
 const metaDistance = document.getElementById('metaDistance');
+const metaConfidence = document.getElementById('metaConfidence');
+const metaMethod = document.getElementById('metaMethod');
 
 let modelsLoaded = false;
 let streamActive = false;
@@ -134,11 +136,20 @@ function showResult(status, message, data) {
     resultMeta.classList.remove('hidden');
     metaNim.textContent = data.mahasiswa?.nim || '-';
     metaNama.textContent = data.mahasiswa?.nama || '-';
-    metaFakultas.textContent = data.mahasiswa?.fakultas || 'BUKAN FTI / TERDAFTAR';
+    metaFakultas.textContent = data.mahasiswa?.fakultas || 'BUKAN FTI / TIDAK TERDAFTAR';
     metaDistance.textContent =
       data.euclidean_distance !== null && data.euclidean_distance !== undefined
         ? `${data.euclidean_distance} (batas: ${data.threshold})`
         : '-';
+    if (metaConfidence) {
+      metaConfidence.textContent =
+        data.cnn_confidence !== null && data.cnn_confidence !== undefined
+          ? `${data.cnn_confidence}%`
+          : '-';
+    }
+    if (metaMethod) {
+      metaMethod.textContent = data.verification_method || '-';
+    }
   } else {
     resultMeta.classList.add('hidden');
   }

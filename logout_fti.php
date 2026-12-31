@@ -8,7 +8,9 @@ unset(
     $_SESSION['fti_fakultas'],
     $_SESSION['fti_distance'],
     $_SESSION['fti_foto_path'],
-    $_SESSION['fti_status_aktif']
+    $_SESSION['fti_status_aktif'],
+    $_SESSION['fti_confidence'],
+    $_SESSION['fti_method']
 );
 header('Location: index.php');
 exit;

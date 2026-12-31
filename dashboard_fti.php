@@ -13,6 +13,8 @@ $fakultas = (string)($_SESSION['fti_fakultas'] ?? 'FTI');
 $distance = $_SESSION['fti_distance'] ?? null;
 $fotoPath = $_SESSION['fti_foto_path'] ?? null;
 $statusAktif = isset($_SESSION['fti_status_aktif']) ? (int)$_SESSION['fti_status_aktif'] : 1;
+$cnnConfidence = $_SESSION['fti_confidence'] ?? null;
+$cnnMethod = (string)($_SESSION['fti_method'] ?? 'CNN 128-D + Euclidean Distance');
 
 if (($fotoPath === null || $fotoPath === '') && $nim !== '-') {
     $stmt = @$conn->prepare("SELECT foto_path, status_aktif FROM mahasiswa_fti WHERE nim = ? LIMIT 1");
@@ -97,8 +99,10 @@ $distDisplay = $distance !== null
             </div>
 
             <div class="info-tile">
-              <div class="info-tile-label">VEKTOR BIOMETRIK</div>
-              <div class="info-tile-value">128-D Float Array</div>
+              <div class="info-tile-label">KEYAKINAN &amp; MODEL CNN</div>
+              <div class="info-tile-value">
+                <?= $cnnConfidence !== null ? e(number_format((float)$cnnConfidence, 2) . '% — ') : '' ?><?= e($cnnMethod) ?>
+              </div>
             </div>
           </div>
         </div>

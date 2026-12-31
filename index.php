@@ -80,6 +80,8 @@ if ($candRes) {
           <div><dt>Nama</dt><dd id="metaNama">-</dd></div>
           <div><dt>Fakultas</dt><dd id="metaFakultas">-</dd></div>
           <div><dt>Euclidean Distance</dt><dd id="metaDistance">-</dd></div>
+          <div><dt>Keyakinan CNN</dt><dd id="metaConfidence">-</dd></div>
+          <div><dt>Metode Klasifikasi</dt><dd id="metaMethod">-</dd></div>
         </dl>
       </div>
     </section>
@@ -98,7 +100,7 @@ if ($candRes) {
           </li>
           <li>
             <span class="rule-num">03.</span>
-            <span>Jarak kemiripan dihitung via <em>Euclidean Distance</em> dengan ambang batas maksimal <code class="code-green">Threshold &le; <?= e((string)EUCLIDEAN_THRESHOLD) ?></code>.</span>
+            <span>Pencocokan menggabungkan <strong>Classifier CNN 9 Kelas (92.59% CV)</strong> + centroid/sampel <em>Euclidean Distance</em> dengan <code class="code-green">Threshold &le; <?= e((string)EUCLIDEAN_THRESHOLD) ?></code>.</span>
           </li>
         </ul>
       </section>
